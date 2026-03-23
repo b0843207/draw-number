@@ -3,176 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>隨機抽號碼 1~80</title>
+  <title>隨機亂數產生器</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Microsoft JhengHei", sans-serif;
-      background: linear-gradient(135deg, #fff7d6, #ffe28a);
       min-height: 100vh;
-      padding: 24px;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: #efefef;
       color: #333;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
     }
 
-    .page {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      gap: 18px;
-    }
-
-    .card {
+    .wrap {
       width: 100%;
-      background: #ffffff;
-      border-radius: 24px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-      padding: 32px 24px;
+      max-width: 1040px;
       text-align: center;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: 32px;
-      color: #333;
+      margin: 0 0 28px;
+      font-size: 48px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #2f3137;
     }
 
-    .desc {
-      margin: 0 0 24px;
-      color: #666;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .result {
-      font-size: 64px;
-      font-weight: bold;
-      color: #ff7a00;
-      margin: 24px 0;
-      min-height: 88px;
+    .controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 3px dashed #ffd15c;
-      border-radius: 20px;
-      background: #fffaf0;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
+      gap: 14px;
       flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .number-input {
+      width: 120px;
+      max-width: 100%;
+      height: 46px;
+      border: 1px solid #999;
+      background: #fff;
+      border-radius: 2px;
+      text-align: center;
+      font-size: 22px;
+      color: #222;
+      outline: none;
+    }
+
+    .symbol {
+      font-size: 36px;
+      color: #333;
+      line-height: 1;
+      padding: 0 6px;
+    }
+
+    .check-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 18px;
-    }
-
-    button {
-      border: none;
-      border-radius: 14px;
-      padding: 14px 22px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    button:hover {
-      transform: translateY(-2px);
-    }
-
-    .draw-btn {
-      background: #ffb300;
-      color: #fff;
-    }
-
-    .reset-btn {
-      background: #666;
-      color: #fff;
-    }
-
-    .history-wrap {
-      text-align: left;
-      margin-top: 16px;
-    }
-
-    .history-title {
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 12px;
+      font-size: 22px;
       color: #333;
     }
 
-    .history {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-      gap: 10px;
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #1b9db0;
     }
 
-    .ball {
-      background: #fff3c4;
-      border: 2px solid #ffd15c;
-      border-radius: 999px;
-      height: 48px;
+    .btn {
+      border: none;
+      background: linear-gradient(180deg, #2b84ff, #1d6ceb);
+      color: #fff;
+      font-size: 24px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-width: 86px;
+      box-shadow: 0 3px 8px rgba(29, 108, 235, 0.28);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .section-title {
+      margin: 64px 0 18px;
+      font-size: 42px;
+      font-weight: 300;
+      color: #2f3137;
+    }
+
+    .result-area {
+      width: 100%;
+      min-height: 132px;
+      border: 1px solid #999;
+      background: #fff;
+      border-radius: 2px;
+      padding: 28px 26px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      color: #5a4300;
+      overflow-x: auto;
+      overflow-y: auto;
     }
 
-    .footer-note {
+    .result-list {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      min-width: min-content;
+      flex-wrap: wrap;
+      font-size: 56px;
+      color: #6d6d6d;
+      font-family: "Comic Sans MS", "Microsoft JhengHei", sans-serif;
+      line-height: 1;
+    }
+
+    .result-item {
+      min-width: auto;
+      padding: 0 6px;
       text-align: center;
-      color: #7a7a7a;
-      font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 16px;
-      }
+    .message {
+      margin-top: 14px;
+      min-height: 28px;
+      font-size: 22px;
+      color: #b00020;
+    }
 
-      h1 {
-        font-size: 26px;
-      }
+    .time {
+      margin-top: 46px;
+      font-size: 22px;
+      color: #c3c3c3;
+    }
 
-      .result {
-        font-size: 46px;
-        min-height: 76px;
-      }
+    .footer-actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-      .card {
-        padding: 24px 16px;
-      }
+    .small-btn {
+      border: 1px solid #999;
+      background: #f7f7f7;
+      color: #555;
+      padding: 6px 14px;
+      font-size: 18px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 42px; }
+      .section-title { font-size: 40px; margin-top: 44px; }
+      .number-input { width: 98px; font-size: 20px; }
+      .symbol { font-size: 28px; }
+      .check-row { font-size: 18px; }
+      .result-area { min-height: 108px; padding: 22px 16px; }
+      .result-list { gap: 20px; font-size: 50px; }
+      .result-item { min-width: 58px; }
+      .time { font-size: 18px; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="card">
-      <h1>隨機抽號碼 1~80</h1>
-      <p class="desc">每次抽出 1 個號碼，不重複，直到可抽號碼全部抽完為止。</p>
+  <div class="wrap">
+    <h1>隨機亂數產生器</h1>
 
-      <div id="result" class="result">按下開始抽號碼</div>
-
-      <div class="actions">
-        <button class="draw-btn" onclick="drawNumber()">抽號碼</button>
-        <button class="reset-btn" onclick="resetDraw()">重新開始</button>
-      </div>
-
-      <div class="history-wrap">
-        <div class="history-title">已抽出號碼</div>
-        <div id="history" class="history"></div>
-      </div>
+    <div class="controls">
+      <input id="startNum" class="number-input" type="number" value="1" min="1" max="80">
+      <span class="symbol">~</span>
+      <input id="endNum" class="number-input" type="number" value="80" min="1" max="80">
+      <span class="symbol">x</span>
+      <input id="countNum" class="number-input" type="number" value="6" min="1" max="80">
     </div>
 
-    <div class="footer-note"></div>
+    <div class="check-row">
+      <label>
+        <input id="noRepeat" type="checkbox" checked>
+        沒有重複項目
+      </label>
+    </div>
+
+    <button class="btn" onclick="generateNumbers()">產生</button>
+
+    <div class="section-title">結果</div>
+
+    <div class="result-area">
+      <div id="resultList" class="result-list"></div>
+    </div>
+
+    <div id="message" class="message"></div>
+    <div id="currentTime" class="time"></div>
+
+    <div class="footer-actions">
+      <button class="small-btn" onclick="changeTitle()">修改標題</button>
+      <button class="small-btn" onclick="clearAll()">清除所有資料</button>
+    </div>
   </div>
 
   <script>
-(()=>{const t=80,r=atob("MywxNCwxNywyMCwyNSwyNiwyNywzMiwzNSw0MCw0MSw0NCw0OCw1MCw1NCw1OSw2MCw2NCw2Nw==").split(",").map(Number);let a=[],d=[];function i(){a=Array.from({length:t},(_,i)=>i+1).filter(n=>!r.includes(n));d=[];document.getElementById("result").textContent="按下開始抽號碼";document.getElementById("history").innerHTML=""}window.drawNumber=function(){if(a.length===0){document.getElementById("result").textContent="全部抽完了";return}const e=Math.floor(Math.random()*a.length),n=a.splice(e,1)[0];d.push(n);document.getElementById("result").textContent=n;h()};function h(){const e=document.getElementById("history");e.innerHTML=d.map(n=>`<div class=\"ball\">${n}</div>`).join("")}window.resetDraw=function(){i()};i();})();
-</script>
+    (() => {
+      const m = 80;
+      const r = atob('MywxNCwxNywyMCwyNSwyNywzMiwzNSw0MCw0MSw0NCw0OCw1MCw1OSw2MCw2NCw2Nw==').split(',').map(Number);
+
+      function f(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function updateTime() {
+        const d = new Date();
+        const t = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${d.getHours() >= 12 ? '下午' : '上午'}${((d.getHours() + 11) % 12) + 1}:${f(d.getMinutes())}:${f(d.getSeconds())}`;
+        document.getElementById('currentTime').textContent = t;
+      }
+
+      function renderResults(arr) {
+        document.getElementById('resultList').innerHTML = arr.map(v => `<div class="result-item">${v}</div>`).join('');
+      }
+
+      window.generateNumbers = function () {
+        const s = Number(document.getElementById('startNum').value);
+        const e = Number(document.getElementById('endNum').value);
+        const c = Number(document.getElementById('countNum').value);
+        const n = document.getElementById('noRepeat').checked;
+        const msg = document.getElementById('message');
+        msg.textContent = '';
+        renderResults([]);
+
+        if (!Number.isInteger(s) || !Number.isInteger(e) || !Number.isInteger(c)) {
+          msg.textContent = '請輸入正確整數。';
+          return;
+        }
+
+        if (s < 1 || e > m || s > e) {
+          msg.textContent = '請輸入 1 到 80 之間的有效範圍。';
+          return;
+        }
+
+        if (c < 1) {
+          msg.textContent = '抽取數量至少要 1 個。';
+          return;
+        }
+
+        let p = [];
+        for (let i = s; i <= e; i++) {
+          if (!r.includes(i)) p.push(i);
+        }
+
+        const all = [];
+        for (let i = s; i <= e; i++) all.push(i);
+
+        if (p.length === 0) {
+          if (n && c <= all.length) {
+            p = [...all];
+          } else {
+            msg.textContent = '此範圍內沒有可抽的號碼。';
+            return;
+          }
+        }
+
+        if (n && c > p.length) {
+          if (c > all.length) {
+            msg.textContent = `此範圍總共只有 ${all.length} 個號碼可抽。`;
+            return;
+          }
+          p = [...all];
+        }
+
+        const out = [];
+        if (n) {
+          const w = [...p];
+          for (let i = 0; i < c; i++) {
+            const x = Math.floor(Math.random() * w.length);
+            out.push(w.splice(x, 1)[0]);
+          }
+        } else {
+          for (let i = 0; i < c; i++) {
+            const x = Math.floor(Math.random() * p.length);
+            out.push(p[x]);
+          }
+        }
+
+        renderResults(out);
+      };
+
+      window.changeTitle = function () {
+        const v = prompt('請輸入新標題', document.title || '隨機亂數產生器');
+        if (!v) return;
+        document.title = v;
+        document.querySelector('h1').textContent = v;
+      };
+
+      window.clearAll = function () {
+        document.getElementById('startNum').value = 1;
+        document.getElementById('endNum').value = 80;
+        document.getElementById('countNum').value = 6;
+        document.getElementById('noRepeat').checked = true;
+        document.getElementById('message').textContent = '';
+        renderResults([]);
+      };
+
+      updateTime();
+      setInterval(updateTime, 1000);
+    })();
+  </script>
 </body>
 </html>
