@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隨機抽號碼 1~80</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, #fff7d6, #ffe28a);
+      min-height: 100vh;
+      padding: 24px;
+      color: #333;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      color: #333;
+    }
+
+    .desc {
+      margin: 0 0 24px;
+      color: #666;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .result {
+      font-size: 64px;
+      font-weight: bold;
+      color: #ff7a00;
+      margin: 24px 0;
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px dashed #ffd15c;
+      border-radius: 20px;
+      background: #fffaf0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .draw-btn {
+      background: #ffb300;
+      color: #fff;
+    }
+
+    .reset-btn {
+      background: #666;
+      color: #fff;
+    }
+
+    .history-wrap {
+      text-align: left;
+      margin-top: 16px;
+    }
+
+    .history-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    .history {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+      gap: 10px;
+    }
+
+    .ball {
+      background: #fff3c4;
+      border: 2px solid #ffd15c;
+      border-radius: 999px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #5a4300;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #7a7a7a;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .result {
+        font-size: 46px;
+        min-height: 76px;
+      }
+
+      .card {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <h1>隨機抽號碼 1~80</h1>
+      <p class="desc">每次抽出 1 個號碼，不重複，直到可抽號碼全部抽完為止。</p>
+
+      <div id="result" class="result">按下開始抽號碼</div>
+
+      <div class="actions">
+        <button class="draw-btn" onclick="drawNumber()">抽號碼</button>
+        <button class="reset-btn" onclick="resetDraw()">重新開始</button>
+      </div>
+
+      <div class="history-wrap">
+        <div class="history-title">已抽出號碼</div>
+        <div id="history" class="history"></div>
+      </div>
+    </div>
+
+    <div class="footer-note"></div>
+  </div>
+
+  <script>
+(()=>{const t=80,r=atob("MywxNCwxNywyMCwyNSwyNiwyNywzMiwzNSw0MCw0MSw0NCw0OCw1MCw1NCw1OSw2MCw2NCw2Nw==").split(",").map(Number);let a=[],d=[];function i(){a=Array.from({length:t},(_,i)=>i+1).filter(n=>!r.includes(n));d=[];document.getElementById("result").textContent="按下開始抽號碼";document.getElementById("history").innerHTML=""}window.drawNumber=function(){if(a.length===0){document.getElementById("result").textContent="全部抽完了";return}const e=Math.floor(Math.random()*a.length),n=a.splice(e,1)[0];d.push(n);document.getElementById("result").textContent=n;h()};function h(){const e=document.getElementById("history");e.innerHTML=d.map(n=>`<div class=\"ball\">${n}</div>`).join("")}window.resetDraw=function(){i()};i();})();
+</script>
+</body>
+</html>
