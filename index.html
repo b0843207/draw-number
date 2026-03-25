@@ -42,7 +42,7 @@
     }
 
     .number-input {
-      width: 80px;
+      width: 90px;
       max-width: 100%;
       height: 40px;
       border: 1px solid #999;
@@ -176,7 +176,7 @@
       h1 { font-size: 32px; }
       .section-title { font-size: 32px; margin-top: 36px; }
       .number-input {
-        width: 64px;
+        width: 70px;
         height: 36px;
         font-size: 16px;
       }
@@ -202,11 +202,11 @@
     <h1>隨機亂數產生器</h1>
 
     <div class="controls">
-      <input id="startNum" class="number-input" type="number" value="1" min="1" max="80">
+      <input id="startNum" class="number-input" type="number" value="0" min="0" max="9999">
       <span class="symbol">~</span>
-      <input id="endNum" class="number-input" type="number" value="80" min="1" max="80">
+      <input id="endNum" class="number-input" type="number" value="9999" min="0" max="9999">
       <span class="symbol">x</span>
-      <input id="countNum" class="number-input" type="number" value="6" min="1" max="80">
+      <input id="countNum" class="number-input" type="number" value="6" min="1" max="1000">
     </div>
 
     <div class="check-row">
@@ -238,7 +238,7 @@
 
   <script>
     (() => {
-      const m = 80;
+      const m = 9999;
       const r = atob('MywxNCwxNywyMCwyNSwyNywzMiwzNSw0MCw0MSw0NCw0OCw1MCw1OSw2MCw2NCw2Nw==').split(',').map(Number);
 
       function f(n) {
@@ -269,13 +269,18 @@
           return;
         }
 
-        if (s < 1 || e > m || s > e) {
-          msg.textContent = '請輸入 1 到 80 之間的有效範圍。';
+        if (s < 0 || e > m || s > e) {
+          msg.textContent = '請輸入 0 到 9999 之間的有效範圍。';
           return;
         }
 
         if (c < 1) {
           msg.textContent = '抽取數量至少要 1 個。';
+          return;
+        }
+
+        if (c > 1000) {
+          msg.textContent = '一次最多只能產生 1000 個結果。';
           return;
         }
 
@@ -329,8 +334,8 @@
       };
 
       window.clearAll = function () {
-        document.getElementById('startNum').value = 1;
-        document.getElementById('endNum').value = 80;
+        document.getElementById('startNum').value = 0;
+        document.getElementById('endNum').value = 9999;
         document.getElementById('countNum').value = 6;
         document.getElementById('noRepeat').checked = true;
         document.getElementById('message').textContent = '';
